@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANIMAL ARCHIVE</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Yu Gothic", sans-serif;
+      background: #f3f1eb;
+      color: #292e29;
+    }
+
+    /* ヘッダー */
+    header {
+      background: #26372f;
+      color: #fff;
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: 4px;
+    }
+
+    .header-text {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #c1c9bf;
+    }
+
+    /* メインビジュアル */
+    .hero {
+      background: #35483d;
+      color: white;
+      padding: 65px 7%;
+    }
+
+    .hero small {
+      color: #b5c3b4;
+      letter-spacing: 4px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: normal;
+      margin: 15px 0;
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      color: #d1d8d0;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* メインレイアウト */
+    .main-container {
+      max-width: 1300px;
+      margin: 55px auto;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    /* 登録フォーム */
+    .form-area {
+      background: #fff;
+      padding: 30px;
+      border-top: 4px solid #35483d;
+    }
+
+    .section-label {
+      font-family: Georgia, serif;
+      color: #89958a;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .form-area h2,
+    .list-area h2 {
+      font-size: 21px;
+      font-weight: normal;
+      margin: 10px 0 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-top: 20px;
+      color: #59645b;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      border: 1px solid #deded7;
+      background: #fafaf8;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #657d6c;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .save-button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 14px;
+      color: white;
+      background: #35483d;
+      letter-spacing: 2px;
+    }
+
+    .save-button:hover {
+      background: #526b59;
+    }
+
+    .clear-button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid #d8d8d0;
+      color: #59645b;
+    }
+
+    /* 一覧エリア */
+    .list-area {
+      min-width: 0;
+    }
+
+    .list-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .list-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .refresh-button {
+      background: transparent;
+      color: #526b59;
+      border-bottom: 1px solid #526b59;
+      padding: 5px;
+      font-size: 12px;
+    }
+
+    /* 動物カード */
+    .animal-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .animal-card {
+      background: #fff;
+      padding: 25px;
+      border-bottom: 2px solid #d7ded4;
+      min-width: 0;
+    }
+
+    .animal-number {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      color: #9ba699;
+      letter-spacing: 2px;
+    }
+
+    .animal-card h3 {
+      font-size: 20px;
+      font-weight: normal;
+      margin: 15px 0 10px;
+      color: #35483d;
+    }
+
+    .animal-card p {
+      font-size: 13px;
+      color: #777d75;
+      line-height: 1.9;
+      min-height: 50px;
+      overflow-wrap: anywhere;
+    }
+
+    .animal-date {
+      font-size: 11px;
+      color: #a0a49b;
+      margin-top: 18px;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .edit-button,
+    .delete-button {
+      flex: 1;
+      padding: 9px;
+      font-size: 11px;
+    }
+
+    .edit-button {
+      background: #e9eee8;
+      color: #35483d;
+    }
+
+    .delete-button {
+      background: #f2e9e5;
+      color: #93665b;
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      padding: 50px;
+      text-align: center;
+      color: #999;
+      background: white;
+    }
+
+    /* フッター */
+    footer {
+      background: #26372f;
+      color: #c1c9bf;
+      text-align: center;
+      padding: 25px;
+      margin-top: 80px;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 800px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .animal-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      header {
+        padding: 20px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ANIMAL ARCHIVE</div>
+  <div class="header-text">ANIMAL MANAGEMENT SYSTEM</div>
+</header>
+
+<section class="hero">
+  <small>DISCOVER THE ANIMAL WORLD</small>
+  <h1>Animal Collection</h1>
+  <p>
+    動物たちの情報を記録し、管理するコレクション。
+    <br>
+    世界中の動物たちの魅力をここに保存します。
+  </p>
+</section>
+
+<main class="main-container">
+
+  <section class="form-area">
+    <div class="section-label">NEW COLLECTION</div>
+    <h2>動物を登録する</h2>
+
+    <label for="title">ANIMAL NAME / 動物名</label>
+    <input type="text" id="title" placeholder="例：ライオン">
+
+    <label for="content">DESCRIPTION / 説明</label>
+    <textarea id="content" placeholder="動物の特徴を入力してください"></textarea>
+
+    <button class="save-button" onclick="saveAnimal()">
+      SAVE COLLECTION
+    </button>
+
+    <button class="clear-button" onclick="resetForm()">
+      CLEAR
+    </button>
+  </section>
+
+  <section class="list-area">
+
+    <div class="list-heading">
+      <div>
+        <div class="section-label">COLLECTION LIST</div>
+        <h2>登録されている動物</h2>
+      </div>
+
+      <button class="refresh-button" onclick="getAnimals()">
+        ↻ 更新する
+      </button>
+    </div>
+
+    <div class="animal-list" id="animalList">
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  ANIMAL ARCHIVE / COLLECTION
+</footer>
+
+<script>
+
+  const API_URL = "/api/animals";
+
+  let editId = null;
+
+  // 全件取得
+  async function getAnimals() {
+
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      alert("データの取得に失敗しました");
+      return;
+    }
+
+    const animals = await response.json();
+
+    const list = document.getElementById("animalList");
+
+    list.innerHTML = "";
+
+    if (animals.length === 0) {
+      list.innerHTML = '<div class="empty-message">登録された動物はありません</div>';
+      return;
+    }
+
+    animals.forEach(animal => {
+
+      const card = document.createElement("div");
+      card.className = "animal-card";
+
+      const number = document.createElement("div");
+      number.className = "animal-number";
+      number.textContent = "NO. " + String(animal.id).padStart(3, "0");
+
+      const title = document.createElement("h3");
+      title.textContent = animal.title;
+
+      const content = document.createElement("p");
+      content.textContent = animal.content || "";
+
+      const date = document.createElement("div");
+      date.className = "animal-date";
+      date.textContent = "REGISTERED : " + (animal.createdAt || "");
+
+      const buttons = document.createElement("div");
+      buttons.className = "card-buttons";
+
+      const editButton = document.createElement("button");
+      editButton.className = "edit-button";
+      editButton.textContent = "EDIT";
+      editButton.onclick = () => editAnimal(animal);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-button";
+      deleteButton.textContent = "DELETE";
+      deleteButton.onclick = () => deleteAnimal(animal.id);
+
+      buttons.appendChild(editButton);
+      buttons.appendChild(deleteButton);
+
+      card.appendChild(number);
+      card.appendChild(title);
+      card.appendChild(content);
+      card.appendChild(date);
+      card.appendChild(buttons);
+
+      list.appendChild(card);
+
+    });
+  }
+
+  // 登録・更新
+  async function saveAnimal() {
+
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+
+    if (title.trim() === "") {
+      alert("動物名を入力してください");
+      return;
+    }
+
+    const animal = {
+      title: title,
+      content: content
+    };
+
+    const method = editId === null ? "POST" : "PUT";
+
+    const url = editId === null
+            ? API_URL
+            : API_URL + "/" + editId;
+
+    const response = await fetch(url, {
+      method: method,
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(animal)
+    });
+
+    if (!response.ok) {
+      alert("保存に失敗しました");
+      return;
+    }
+
+    alert("保存しました");
+
+    resetForm();
+    getAnimals();
+  }
+
+  // 編集
+  function editAnimal(animal) {
+
+    editId = animal.id;
+
+    document.getElementById("title").value = animal.title;
+    document.getElementById("content").value = animal.content;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  // 削除
+  async function deleteAnimal(id) {
+
+    if (!confirm("この動物を削除しますか？")) {
+      return;
+    }
+
+    const response = await fetch(API_URL + "/" + id, {
+      method: "DELETE"
+    });
+
+    if (!response.ok) {
+      alert("削除に失敗しました");
+      return;
+    }
+
+    alert("削除しました");
+
+    getAnimals();
+  }
+
+  // フォーム初期化
+  function resetForm() {
+
+    editId = null;
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+  }
+
+  // 初期表示
+  getAnimals();
+
+</script>
+
+</body>
+</html>
