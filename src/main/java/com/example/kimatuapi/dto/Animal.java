@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 @Data
 public class Animal {
-    private long id;
+    private Integer id;
     private String title;
     private String content;
     private LocalDate createdAt;
